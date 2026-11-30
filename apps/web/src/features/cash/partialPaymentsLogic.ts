@@ -20,13 +20,13 @@ export function isPartialPaymentsEnabled(entitlements: { modules?: readonly stri
   return !!entitlements && !readOnly;
 }
 
-export type CompanyRole = "owner" | "admin" | "cashier" | "attendant" | "production" | "courier";
+export type CompanyRole = "owner" | "admin" | "cashier" | "attendant" | "counter" | "production" | "courier";
 // Quem vê VALORES da conta, quem opera pagamento/divisão/encerramento e quem estorna (o banco decide de verdade; isto só esconde botões).
 export const canViewFinancialValues = (role: CompanyRole | null | undefined): boolean => role === "owner" || role === "admin" || role === "cashier";
 export const canOperatePartialPayments = canViewFinancialValues;
 export const canRefundOpenPayment = (role: CompanyRole | null | undefined): boolean => role === "owner" || role === "admin";
 // O atendente enxerga SÓ o status de pagamento, nunca valor.
-export const canViewStatusOnly = (role: CompanyRole | null | undefined): boolean => role === "attendant";
+export const canViewStatusOnly = (role: CompanyRole | null | undefined): boolean => role === "attendant" || role === "counter";
 
 // ---------------------------------------------------------------------------------------------- status
 export type PaymentStatus = "closed" | "no_charge" | "unpaid" | "partial" | "paid";

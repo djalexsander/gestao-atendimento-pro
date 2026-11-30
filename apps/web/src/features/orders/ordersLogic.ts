@@ -272,7 +272,7 @@ export function canCancelItem(
 ): boolean {
   if (activeQuantity(item) <= 0) return false;
   if (role === "owner" || role === "admin") return true;
-  if (role === "attendant" || role === "cashier") return item.productionStatus === "pending";
+  if (role === "attendant" || role === "counter" || role === "cashier") return item.productionStatus === "pending";
   return false;
 }
 

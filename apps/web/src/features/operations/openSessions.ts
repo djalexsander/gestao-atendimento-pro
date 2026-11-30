@@ -162,7 +162,7 @@ export function ageTier(openedAtIso: string, now: Date): AgeTier {
 
 // Atendente abre pela área de Atendimento; os demais (caixa, owner, admin) pela do Caixa.
 export function attendancePath(role: string | null | undefined, sessionId: string): string {
-  return role === "attendant" ? `/operacional/atendimento/${sessionId}` : `/operacional/caixa/${sessionId}`;
+  return role === "counter" ? `/operacional/balcao/${sessionId}` : role === "attendant" ? `/operacional/atendimento/${sessionId}` : `/operacional/caixa/${sessionId}`;
 }
 
 export const KIND_LABEL: Record<OpenKind, string> = { table: "Mesa", command: "Comanda" };

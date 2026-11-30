@@ -13,6 +13,7 @@ const ROLE_LABEL: Record<string, string> = {
   admin: "Administrador",
   cashier: "Caixa",
   attendant: "Atendente",
+  counter: "Balcão",
   production: "Produção",
   courier: "Entregador",
 };

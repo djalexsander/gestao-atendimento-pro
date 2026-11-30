@@ -125,6 +125,15 @@ export function OperationalShell({ title, children, fluid = false }: { title: st
         </div>
       </header>
       <nav className="op-shortcuts" aria-label="Atalhos operacionais">
+        {/* Balcão: troca entre as três áreas dele (Balcão, Atendimento, Produção); nenhum atalho para Caixa/financeiro. */}
+        {role === "counter" &&
+          (["balcao", "atendimento", "producao"] as const)
+            .filter((area) => pathname !== OPERATIONAL_PATH[area] && !pathname.startsWith(`${OPERATIONAL_PATH[area]}/`))
+            .map((area) => (
+              <Link key={area} to={OPERATIONAL_PATH[area]} className="btn-secondary btn-small" style={{ textDecoration: "none" }}>
+                {area === "balcao" ? "Balcão" : area === "atendimento" ? "Atendimento" : "Produção"}
+              </Link>
+            ))}
         {canSeeOpenBoard && !onOpenBoard && (
           <Link to={OPERATIONAL_PATH.abertos} className="btn-secondary btn-small" style={{ textDecoration: "none" }}>
             Atendimentos abertos

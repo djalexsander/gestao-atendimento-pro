@@ -6,6 +6,7 @@ export const ROLE_LABEL: Record<CompanyRole, string> = {
   admin: "Administrador",
   cashier: "Caixa",
   attendant: "Atendente",
+  counter: "Balcão",
   production: "Produção",
   courier: "Entregador",
 };
@@ -14,10 +15,11 @@ export const ROLE_LABEL: Record<CompanyRole, string> = {
 // tela MOSTRA (botões e opções); a autoridade é o banco (can_manage_company_user), que
 // reavalia tudo a cada pedido.
 const ASSIGNABLE_ROLES: Record<CompanyRole, EmployeeRole[]> = {
-  owner: ["admin", "cashier", "attendant", "production", "courier"],
-  admin: ["cashier", "attendant", "production", "courier"],
+  owner: ["admin", "cashier", "attendant", "counter", "production", "courier"],
+  admin: ["cashier", "attendant", "counter", "production", "courier"],
   cashier: [],
   attendant: [],
+  counter: [],
   production: [],
   courier: [],
 };

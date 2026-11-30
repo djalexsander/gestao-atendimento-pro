@@ -250,6 +250,8 @@ export function roleNotificationSummary(role: string | null): string {
       return "Você recebe novos pedidos e cancelamentos dos setores escolhidos neste aparelho.";
     case "attendant":
       return "Você recebe aviso quando um pedido que você enviou fica completo (pronto) e quando um delivery novo chega ou o seu sai/é entregue.";
+    case "counter":
+      return "Você recebe aviso quando um pedido que você enviou fica completo (pronto).";
     case "owner":
     case "admin":
       return "Você recebe um resumo diário das contas a receber e a pagar (vencendo hoje e atrasadas) e aviso de novos deliveries.";

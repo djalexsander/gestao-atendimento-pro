@@ -54,6 +54,8 @@ export const ONBOARDING_PATH = "/onboarding";
 // (ver AREA_ROLES abaixo). Ampliar o acesso (ex.: caixa também em Atendimento) é decisão de produto.
 const ROLE_AREA: Partial<Record<CompanyRole, OperationalArea>> = {
   attendant: "atendimento",
+  // Balcão (v1.0.21): pousa no Balcão; também abre Atendimento e Produção (AREA_ROLES), nunca Caixa nem financeiro.
+  counter: "balcao",
   cashier: "caixa",
   production: "producao",
   // Entregador: pousa na tela Delivery, já filtrada pelo banco para os pedidos atribuídos a ele.
@@ -68,24 +70,24 @@ export function operationalAreaOf(role: CompanyRole): OperationalArea | null {
 // (menu Operacional → Caixa do Administrativo): é a MESMA tela do cashier. Atendimento
 // segue só do attendant. A landing de cada papel (operationalAreaOf) não muda.
 const AREA_ROLES: Record<OperationalArea, readonly CompanyRole[]> = {
-  atendimento: ["attendant"],
+  atendimento: ["attendant", "counter"],
   // Balcão (atendimento e lançamento de pedidos, sem financeiro): rota NOVA e ainda sem links, menu nem landing
   // (Etapa A da separação Caixa/Balcão). Quem atende abre; o banco confere de novo em cada RPC.
-  balcao: ["attendant", "cashier", "owner", "admin"],
+  balcao: ["counter", "cashier", "owner", "admin"],
   caixa: ["cashier", "owner", "admin"],
   // Produção / Cozinha (KDS): o papel production e, pelo menu Operacional do Administrativo, owner/admin.
-  producao: ["production", "owner", "admin"],
+  producao: ["production", "counter", "owner", "admin"],
   // Comandas / Mesas abertas: painel de leitura da operação; produção fica de fora.
   abertos: ["attendant", "cashier", "owner", "admin"],
   // Pedidos (histórico operacional de consulta): mesmos papéis; produção fica de fora.
   pedidos: ["attendant", "cashier", "owner", "admin"],
-  // Etiquetas e impressão livre: cashier/owner/admin imprimem produto, livre e comanda/mesa; attendant só comanda/mesa
-  // (a tela esconde as abas); production fica de fora. O banco confere de novo em cada RPC.
-  etiquetas: ["attendant", "cashier", "owner", "admin"],
+  // Etiquetas e impressão livre: cashier/owner/admin. O Atendente (v1.0.21) fica só com Atendimento + acompanhar pedidos
+  // (abertos e pedidos); Etiquetas, Delivery e WhatsApp saíram dele. production/counter/courier ficam de fora.
+  etiquetas: ["cashier", "owner", "admin"],
   // Delivery (módulo): operação da equipe e entregador (este só enxerga os próprios pedidos — RLS/RPC).
-  delivery: ["attendant", "cashier", "owner", "admin", "courier"],
+  delivery: ["cashier", "owner", "admin", "courier"],
   // WhatsApp (módulo): conversas da empresa; production e courier ficam de fora (o banco confere de novo).
-  whatsapp: ["attendant", "cashier", "owner", "admin"],
+  whatsapp: ["cashier", "owner", "admin"],
 };
 
 export function canOpenOperationalArea(role: CompanyRole, area: OperationalArea): boolean {
